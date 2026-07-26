@@ -6,14 +6,17 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 
 public class FormatterDaemon {
     private static final Gson gson = new Gson();
     private static final FormatterService formatterService = new FormatterService();
 
     public static void main(String[] args) throws Exception {
-        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(System.out));
-        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        // The extension always speaks UTF-8 over stdio. Since JEP 400 (Java 18), System.in/out
+        // default to the native console encoding (e.g. CP1252 on Windows), so force UTF-8 here.
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(System.out, StandardCharsets.UTF_8));
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
 
         System.err.println("Daemon ready");
 

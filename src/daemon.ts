@@ -35,6 +35,12 @@ export class DaemonManager extends EventEmitter {
       const config = this.configManager.getConfig();
 
       const args = [
+        // The protocol client reads/writes UTF-8. Since JEP 400 (Java 18), stdio defaults to
+        // the native console encoding on Windows (e.g. CP1252), which mangles non-ASCII chars.
+        '-Dfile.encoding=UTF-8',
+        '-Dstdout.encoding=UTF-8',
+        '-Dstderr.encoding=UTF-8',
+        '-Dstdin.encoding=UTF-8',
         '--add-exports',
         'jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED',
         '--add-exports',
