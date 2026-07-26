@@ -1,5 +1,5 @@
 import { ChildProcess } from 'child_process';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 import { Logger } from './logger';
 
 export interface ProtocolRequest {
@@ -36,7 +36,7 @@ export class ProtocolClient {
   }
 
   async request<T>(method: string, params: unknown, timeout = 30000): Promise<T> {
-    const id = uuidv4();
+    const id = randomUUID();
     const request: ProtocolRequest = { id, method, params };
 
     return new Promise((resolve, reject) => {

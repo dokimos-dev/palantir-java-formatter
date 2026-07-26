@@ -84,12 +84,11 @@
     "@types/mocha": "^10.0.1",
     "@types/node": "^20.10.0",
     "@types/sinon": "^17.0.2",
-    "@types/uuid": "^9.0.1",
     "@types/vscode": "^1.80.0",
     "@typescript-eslint/eslint-plugin": "^7.0.0",
     "@typescript-eslint/parser": "^7.0.0",
     "@vscode/test-electron": "^2.3.8",
-    "esbuild": "^0.19.11",
+    "esbuild": "^0.28.1",
     "eslint": "^8.56.0",
     "glob": "^10.3.10",
     "mocha": "^10.2.0",
@@ -97,7 +96,8 @@
     "sinon": "^17.0.1",
     "typescript": "^5.3.3"
   },
-  "dependencies": {
-    "uuid": "^9.0.1"
+  "overrides": {
+    "serialize-javascript": "^7.0.5",
+    "brace-expansion": "^5.0.8"
   }
 }
